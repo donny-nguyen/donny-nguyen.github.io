@@ -403,6 +403,62 @@ management:
 
 ---
 
+## Common Interview Questions
+
+**1. What is Micrometer, and why does Spring Boot use it?**
+
+Micrometer is a vendor-neutral metrics instrumentation library, often called "SLF4J for metrics." You write instrumentation once against its API, and a backend-specific `MeterRegistry` exports the data to Prometheus, Datadog, CloudWatch, or another system. Spring Boot uses it so applications aren't locked into one monitoring vendor, and Actuator auto-configures it with built-in HTTP, JVM, and data source metrics.
+
+**2. What is the difference between a Counter and a Gauge?**
+
+A counter only increases and represents a count of events, such as orders placed or requests failed. The monitoring backend usually turns it into a rate. A gauge represents a current value that can go up or down, such as queue size or active connections, and is sampled when metrics are collected. Don't use a gauge for something you could count, and never decrement a counter.
+
+**3. When would you use a Timer versus a Distribution Summary?**
+
+A timer measures durations, such as method execution time or HTTP latency, and records count, total time, and max. A distribution summary records the distribution of non-time values, such as payload sizes or order amounts. Both can publish percentiles and histograms.
+
+**4. What are tags, and what is the cardinality problem?**
+
+Tags are key/value dimensions attached to a meter, such as `uri`, `method`, and `status`, that let you filter and aggregate metrics. Every unique combination of tag values creates a separate time series. Tagging with unbounded values like user IDs, order IDs, or raw URLs causes a cardinality explosion that consumes app memory and drives up backend storage and cost. Keep tag values bounded, and put identifiers in logs or traces instead.
+
+**5. How do you expose metrics to Prometheus in Spring Boot?**
+
+Add `spring-boot-starter-actuator` and `micrometer-registry-prometheus`, then include `prometheus` in `management.endpoints.web.exposure.include`. The app serves metrics in Prometheus text format at `/actuator/prometheus`, and Prometheus scrapes that endpoint on an interval. Prometheus is pull-based. Push-based backends, such as Datadog or OTLP, have the registry send metrics on a schedule instead.
+
+**6. Why are averages a poor measure of latency, and what should you use instead?**
+
+Averages hide tail latency. A few very slow requests barely move the average, but they are exactly what users notice. Use percentiles (p95, p99) and SLO buckets. In multi-instance services, enable `percentiles-histogram` so the backend can compute percentiles across all instances. Client-side `percentiles` are calculated per instance and can't be aggregated meaningfully.
+
+**7. What is the Observation API, and how does it differ from using `MeterRegistry` directly?**
+
+The Observation API, introduced with Micrometer 1.10 and Spring Boot 3, instruments a piece of code once and lets handlers produce both metrics and distributed traces from it. Low-cardinality key values become metric tags, while high-cardinality key values go only to traces. Using `MeterRegistry` directly produces metrics only. For new code, the Observation API keeps metrics and traces consistent.
+
+**8. Why might `@Timed` not record anything?**
+
+`@Timed` relies on `TimedAspect`, so you need AOP on the classpath and annotation support enabled (for example with `management.observations.annotations.enabled=true`, or by registering the aspect bean yourself). Because it is proxy-based, calling the annotated method from another method in the same class bypasses the proxy, and nothing is recorded. Private methods aren't intercepted either.
+
+**9. How do you add the application name to every metric?**
+
+Configure common tags with `management.metrics.tags.application=${spring.application.name}`, or register a `MeterRegistryCustomizer` bean that calls `registry.config().commonTags(...)`. Common tags are essential when several services or environments report to the same backend.
+
+**10. Your Gauge reports `NaN`. What happened?**
+
+Micrometer holds a weak reference to the object a gauge observes. If no other code holds a strong reference, the object is garbage collected and the gauge has nothing to read. Gauge a long-lived object, such as a Spring bean or a field on one, or use `registry.gauge(...)` with an object you keep a reference to.
+
+**11. How would you stop Actuator endpoint requests from appearing in your HTTP metrics?**
+
+Register a `MeterFilter` bean that denies `http.server.requests` meters whose `uri` tag starts with `/actuator`. `MeterFilter` can also rename meters, add tags, or cap the number of tag values.
+
+**12. How do you secure the metrics endpoint?**
+
+Expose only the endpoints you need, rather than `*`. Run Actuator on a separate management port (`management.server.port`) that is reachable only from the internal network, or protect `/actuator/**` with Spring Security so only the scraper or an internal role can access it. Metrics reveal endpoint names, traffic patterns, and dependency details, so they shouldn't be public.
+
+**13. What are the four golden signals, and how does Micrometer cover them?**
+
+Latency, traffic, errors, and saturation. `http.server.requests` provides latency and traffic, and its `status` and `outcome` tags provide errors. JVM memory, CPU, thread, and HikariCP connection pool metrics show saturation. All of these are available out of the box with Actuator.
+
+---
+
 ## Conclusion
 
 Micrometer gives Spring Boot a single, vendor-neutral way to measure what your application is doing. Add Actuator and you immediately get HTTP, JVM, connection pool, and cache metrics. Add counters, gauges, timers, and distribution summaries for your own business events, keep tag cardinality under control, and export everything to a backend like Prometheus for dashboards and alerts. With the Observation API, the same instrumentation also feeds distributed tracing, which makes Micrometer the natural first step into the observability phase of the Spring Boot roadmap.
