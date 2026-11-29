@@ -34,25 +34,7 @@ Kubernetes solves these with a **declarative model**: you describe the *desired 
 
 A Kubernetes **cluster** consists of a **control plane** (the brain) and a set of **worker nodes** (the muscle) that run your workloads.
 
-```
-                    kubectl / CI pipelines / API clients
-                                  |
-                                  v
-  +------------------------- Control Plane --------------------------+
-  |                                                                  |
-  |   [ kube-apiserver ] <------> [ etcd ]                           |
-  |         ^      ^                                                 |
-  |         |      |                                                 |
-  |   [ scheduler ]  [ controller-manager ]  [ cloud-controller-mgr ]|
-  +------------------------------------------------------------------+
-                 |                        |
-                 v                        v
-  +---------- Worker Node 1 ----------+  +---------- Worker Node 2 ----------+
-  |  [ kubelet ]   [ kube-proxy ]     |  |  [ kubelet ]   [ kube-proxy ]     |
-  |  [ container runtime (containerd)]|  |  [ container runtime (containerd)]|
-  |   Pod   Pod   Pod                 |  |   Pod   Pod                       |
-  +-----------------------------------+  +-----------------------------------+
-```
+![Kubernetes high-level architecture]({{ site.baseurl }}/images/kubernetes-architecture.svg)
 
 ---
 
