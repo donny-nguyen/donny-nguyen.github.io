@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="700" fill="#ffffff"/>
+  <text x="500" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">E-commerce Platform Synchronized with Shopify</text>
+
+  <!-- Left: Shopify -->
+  <g font-size="13" text-anchor="middle" fill="#222">
+    <rect x="20" y="60" width="220" height="250" rx="10" fill="#f1f8e9" stroke="#7cb342"/>
+    <text x="130" y="84" font-weight="bold">Shopify</text>
+    <rect x="40" y="100" width="180" height="44" rx="6" fill="#ffffff" stroke="#7cb342"/>
+    <text x="130" y="127">Webhooks</text>
+    <rect x="40" y="158" width="180" height="44" rx="6" fill="#ffffff" stroke="#7cb342"/>
+    <text x="130" y="178">Admin GraphQL API</text>
+    <text x="130" y="194" font-size="11" fill="#555">cost-based rate limit</text>
+    <rect x="40" y="216" width="180" height="40" rx="6" fill="#ffffff" stroke="#7cb342"/>
+    <text x="130" y="241">Bulk Operations (JSONL)</text>
+    <rect x="40" y="266" width="180" height="34" rx="6" fill="#ffffff" stroke="#7cb342"/>
+    <text x="130" y="288">Online Store / POS</text>
+  </g>
+
+  <!-- Integration layer -->
+  <g font-size="13" text-anchor="middle" fill="#222">
+    <rect x="290" y="60" width="420" height="300" rx="10" fill="#fef7e0" stroke="#e0a800"/>
+    <text x="500" y="84" font-weight="bold">Shopify Integration Service</text>
+
+    <rect x="310" y="100" width="180" height="50" rx="6" fill="#ffffff" stroke="#e0a800"/>
+    <text x="400" y="121">Webhook Ingress</text>
+    <text x="400" y="138" font-size="11" fill="#555">verify HMAC · ack · enqueue</text>
+
+    <rect x="510" y="100" width="180" height="50" rx="6" fill="#ffffff" stroke="#e0a800"/>
+    <text x="600" y="121">Inbound Processors</text>
+    <text x="600" y="138" font-size="11" fill="#555">dedupe · order · map IDs</text>
+
+    <rect x="310" y="170" width="180" height="50" rx="6" fill="#ffffff" stroke="#e0a800"/>
+    <text x="400" y="191">Outbound Sync Workers</text>
+    <text x="400" y="208" font-size="11" fill="#555">per-shop rate limiter</text>
+
+    <rect x="510" y="170" width="180" height="50" rx="6" fill="#ffffff" stroke="#e0a800"/>
+    <text x="600" y="191">Reconciliation Jobs</text>
+    <text x="600" y="208" font-size="11" fill="#555">bulk export · diff · repair</text>
+
+    <rect x="310" y="240" width="380" height="50" rx="6" fill="#ffffff" stroke="#e0a800"/>
+    <text x="500" y="261">Sync State Store (PostgreSQL)</text>
+    <text x="500" y="278" font-size="11" fill="#555">ID mapping · last synced version/hash · cursors · shop tokens ref</text>
+
+    <rect x="310" y="300" width="380" height="44" rx="6" fill="#fdecea" stroke="#d93025"/>
+    <text x="500" y="327">Dead-letter queue + sync dashboard</text>
+  </g>
+
+  <!-- Shopify <-> integration arrows -->
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+    <path d="M222,122 L308,122"/>
+    <path d="M492,125 L508,125"/>
+    <path d="M308,195 L222,182"/>
+    <path d="M600,222 L600,230 L270,230 L222,236"/>
+  </g>
+  <text x="265" y="114" font-size="11" fill="#555" text-anchor="middle">push</text>
+
+  <!-- Event bus -->
+  <g font-size="13" text-anchor="middle" fill="#222">
+    <rect x="290" y="400" width="420" height="44" rx="8" fill="#ede7f6" stroke="#7e57c2"/>
+    <text x="500" y="427">Event Bus (Kafka) · partitioned by shop + entity ID</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+    <path d="M440,362 L440,398"/>
+    <path d="M560,398 L560,362"/>
+  </g>
+  <text x="430" y="385" font-size="11" fill="#555" text-anchor="end">inbound events</text>
+  <text x="570" y="385" font-size="11" fill="#555">outbox events</text>
+
+  <!-- Core services -->
+  <g font-size="12" text-anchor="middle" fill="#222">
+    <rect x="20"  y="490" width="145" height="56" rx="8" fill="#e6f4ea" stroke="#34a853"/>
+    <text x="92"  y="514">Product Catalog</text><text x="92" y="531" font-size="11" fill="#555">PIM · source of truth</text>
+    <rect x="182" y="490" width="145" height="56" rx="8" fill="#e6f4ea" stroke="#34a853"/>
+    <text x="254" y="514">Inventory</text><text x="254" y="531" font-size="11" fill="#555">ATP · reservations</text>
+    <rect x="344" y="490" width="145" height="56" rx="8" fill="#e6f4ea" stroke="#34a853"/>
+    <text x="416" y="514">Order Management</text><text x="416" y="531" font-size="11" fill="#555">all channels</text>
+    <rect x="506" y="490" width="145" height="56" rx="8" fill="#e6f4ea" stroke="#34a853"/>
+    <text x="578" y="514">Customer</text><text x="578" y="531" font-size="11" fill="#555">profiles · consent</text>
+    <rect x="668" y="490" width="145" height="56" rx="8" fill="#e6f4ea" stroke="#34a853"/>
+    <text x="740" y="514">Pricing &amp;</text><text x="740" y="531">Promotions</text>
+    <rect x="830" y="490" width="150" height="56" rx="8" fill="#e6f4ea" stroke="#34a853"/>
+    <text x="905" y="514">Fulfillment</text><text x="905" y="531" font-size="11" fill="#555">WMS · carriers</text>
+  </g>
+  <line x1="500" y1="446" x2="500" y2="466" stroke="#555" stroke-width="1.5"/>
+  <line x1="92" y1="466" x2="905" y2="466" stroke="#555" stroke-width="1.5"/>
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#ah)" marker-start="url(#ah)">
+    <path d="M92,468 L92,488"/>
+    <path d="M254,468 L254,488"/>
+    <path d="M416,468 L416,488"/>
+    <path d="M578,468 L578,488"/>
+    <path d="M740,468 L740,488"/>
+    <path d="M905,468 L905,488"/>
+  </g>
+
+  <!-- Own channels -->
+  <g font-size="13" text-anchor="middle" fill="#222">
+    <rect x="760" y="100" width="220" height="56" rx="8" fill="#e8f0fe" stroke="#4a76c9"/>
+    <text x="870" y="124">Own web / mobile storefront</text>
+    <text x="870" y="142" font-size="11" fill="#555">marketplaces · B2B</text>
+    <rect x="760" y="250" width="220" height="44" rx="8" fill="#fef7e0" stroke="#e0a800"/>
+    <text x="870" y="277">API Gateway / BFF</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+    <path d="M870,158 L870,248"/>
+    <path d="M870,296 L870,464"/>
+  </g>
+
+  <!-- Storage -->
+  <g font-size="12" text-anchor="middle" fill="#222">
+    <rect x="120" y="600" width="200" height="44" rx="8" fill="#f1f3f4" stroke="#888"/>
+    <text x="220" y="627">PostgreSQL (per service)</text>
+    <rect x="400" y="600" width="200" height="44" rx="8" fill="#f1f3f4" stroke="#888"/>
+    <text x="500" y="627">Redis (cache · ATP counters)</text>
+    <rect x="680" y="600" width="200" height="44" rx="8" fill="#f1f3f4" stroke="#888"/>
+    <text x="780" y="627">Object storage (bulk files)</text>
+  </g>
+  <g stroke="#bbb" stroke-width="1" fill="none" stroke-dasharray="4 3">
+    <path d="M254,548 L220,598"/>
+    <path d="M416,548 L500,598"/>
+  </g>
+
+  <text x="500" y="680" text-anchor="middle" font-size="12" fill="#555">Core services never call Shopify directly: every change crosses the integration service through the event bus.</text>
+</svg>

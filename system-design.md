@@ -53,6 +53,7 @@
 * [Interactive Class Live-Stream Architecture](https://donny-nguyen.github.io/2026/07/28/interactive-class-live-stream-architecture.html)
 * [E-commerce Backend with Spring Boot](https://donny-nguyen.github.io/2026/08/22/ecommerce-backend-with-spring-boot.html)
   * [Payment System for E-commerce Backend](https://donny-nguyen.github.io/2026/08/22/payment-system-for-ecommerce-backend.html)
+* [Design an E-commerce System Synchronized with Shopify](https://donny-nguyen.github.io/2026/11/29/design-ecommerce-system-synchronized-with-shopify.html)
 * [Design an E-learning Platform like Udemy](https://donny-nguyen.github.io/2026/11/23/design-e-learning-platform.html)
   * [Video Upload, Transcoding, and Streaming](https://donny-nguyen.github.io/2026/11/23/e-learning-video-pipeline.html)
   * [Course Catalog and Search](https://donny-nguyen.github.io/2026/11/23/e-learning-course-catalog-and-search.html)
