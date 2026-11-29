@@ -46,3 +46,6 @@
 * [Aggregating Data from Multiple Services for a Single REST API Request](https://donny-nguyen.github.io/2026/08/18/aggregating-data-from-multiple-services.html)
 * [Spring Cloud](https://donny-nguyen.github.io/2024/10/08/spring-cloud.html)
   * [Spring Cloud and AWS](https://donny-nguyen.github.io/2024/10/08/spring-cloud-and-aws.html)
+
+### Phase 5 — Observability & Scaling
+* [Metrics with Micrometer](https://donny-nguyen.github.io/2026/11/29/metrics-with-micrometer.html)
