@@ -17,9 +17,14 @@
 * [Apache Kafka Learning Roadmap](https://donny-nguyen.github.io/2026/11/03/kafka-learning-roadmap.html)
 * [Apache Kafka](https://donny-nguyen.github.io/2026/08/20/apache-kafka.html)
 
+## Amazon Simple Queue Service
+
+* [Amazon SQS Learning Roadmap](https://donny-nguyen.github.io/2026/12/04/aws-sqs-learning-roadmap.html)
+* [Amazon Simple Queue Service (SQS)](https://donny-nguyen.github.io/2024/09/28/aws-sqs.html)
+* [Common Interview Questions about Amazon SQS](https://donny-nguyen.github.io/2026/12/04/aws-sqs-interview-questions.html)
+
 ## Cloud Messaging Services
 
-* [Amazon Simple Queue Service (SQS)](https://donny-nguyen.github.io/2024/09/28/aws-sqs.html)
 * [Amazon Simple Notification Service (SNS)](https://donny-nguyen.github.io/2026/02/14/aws-sns.html)
 * [AWS EventBridge](https://donny-nguyen.github.io/2025/10/02/aws-eventbridge.html)
 * [AWS Kinesis](https://donny-nguyen.github.io/2026/05/05/aws-kinesis.html)
