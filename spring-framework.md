@@ -47,5 +47,8 @@
 * [Spring Cloud](https://donny-nguyen.github.io/2024/10/08/spring-cloud.html)
   * [Spring Cloud and AWS](https://donny-nguyen.github.io/2024/10/08/spring-cloud-and-aws.html)
 
+### Phase 4 — Microservices Architecture
+* [Working with Amazon SQS in Spring Boot](https://donny-nguyen.github.io/2026/12/04/amazon-sqs-in-spring-boot.html)
+
 ### Phase 5 — Observability & Scaling
 * [Metrics with Micrometer](https://donny-nguyen.github.io/2026/11/29/metrics-with-micrometer.html)
