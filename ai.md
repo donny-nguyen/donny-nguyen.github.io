@@ -22,6 +22,19 @@
 * [Document Processing for RAG: Parsing and Chunking](https://donny-nguyen.github.io/2026/11/21/document-processing-for-rag.html)
 * [Vector Search: Similarity Metrics, ANN Indexes, and Metadata Filtering](https://donny-nguyen.github.io/2026/11/22/vector-search.html)
 
+### Practice Project: Ask My Blog
+
+* [Ask My Blog: A Hands-On RAG Project with Spring AI and pgvector](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-rag-project.html)
+  * [Part 1: Ingesting and Chunking Markdown Posts](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-ingestion.html)
+  * [Part 2: Building a Naive RAG Endpoint](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-naive-rag.html)
+  * [Part 3: Building a Retrieval Evaluation Set](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-evaluation-set.html)
+  * [Part 4: Tuning Vector Search in pgvector](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-vector-search-tuning.html)
+  * [Part 5: Adding Hybrid Search with Reciprocal Rank Fusion](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-hybrid-search.html)
+  * [Part 6: Reranking Retrieved Chunks](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-reranking.html)
+  * [Part 7: Query Transformation (Rewriting, Multi-Query, HyDE, and Decomposition)](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-query-transformation.html)
+  * [Part 8: Citations, Grounding, and Refusing to Answer](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-citations-and-grounding.html)
+  * [Part 9: Agentic RAG and a Topic Graph](https://donny-nguyen.github.io/2026/12/05/ask-my-blog-agentic-rag.html)
+
 ## AI Agents
 
 * [Defining Rules for GitHub Copilot AI Agents](https://donny-nguyen.github.io/2026/05/05/rules-for-github-copilot.html)
