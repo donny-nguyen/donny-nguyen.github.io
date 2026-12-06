@@ -33,17 +33,7 @@ A user sends a question to `POST /ask`. The service:
 5. Sends the chunks to the LLM with instructions to answer only from them and cite them.
 6. Returns the answer with links to the posts it used.
 
-```text
-                      ┌──────────────── Indexing (offline) ────────────────┐
- _posts/*.md ──► parse ──► chunk ──► embed ──► Postgres + pgvector
-                                                 (text, metadata, vector, tsvector)
-
-                      ┌──────────────── Querying (per request) ────────────┐
- question ──► transform ──► vector search ─┐
-                         └► keyword search ─┴► fuse (RRF) ──► rerank ──► grounded prompt ──► LLM
-                                                                                │
-                                              answer + citations ◄─────────────┘
-```
+![Ask My Blog RAG architecture: indexing pipeline, Postgres with pgvector, and the query path]({{ site.baseurl }}/images/ask-my-blog-rag-architecture.svg)
 
 Every box in that diagram is one part of the series, and each part adds one box to a working system.
 
@@ -99,11 +89,9 @@ ask-my-blog/
     └── web/AskController.java
 ```
 
-The retrievers wrap each other like layers. In the final configuration, the call chain is:
+The retrievers wrap each other like layers. In the final configuration, the layers are:
 
-```text
-TransformingRetriever → RerankingRetriever → HybridRetriever → (VectorRetriever + KeywordRetriever)
-```
+![Ask My Blog retriever layers: TransformingRetriever wraps RerankingRetriever, which wraps HybridRetriever, which combines VectorRetriever and KeywordRetriever]({{ site.baseurl }}/images/ask-my-blog-retriever-layers.svg)
 
 ---
 
