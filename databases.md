@@ -78,10 +78,8 @@
 
 ## Object-Relational Mapping (ORM)
 
-### Hibernate
-* [Hibernate](https://donny-nguyen.github.io/2024/11/30/hibernate.html)
-* [Hibernate over JDBC](https://donny-nguyen.github.io/2024/11/30/hibernate-over-jdbc.html)
-* [HQL and SQL](https://donny-nguyen.github.io/2024/11/30/hql-and-sql.html)
+* Hibernate / JPA (Java): see [Java — Persistence: JDBC, JPA & Hibernate](https://donny-nguyen.github.io/java)
+* Lucid ORM (AdonisJS): see [Node.js](https://donny-nguyen.github.io/nodejs)
 
 ## NoSQL Databases
 * [Choosing the Right NoSQL Database](https://donny-nguyen.github.io/2024/12/28/choosing-right-nosql-database.html)

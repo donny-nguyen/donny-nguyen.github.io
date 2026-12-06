@@ -65,6 +65,12 @@
 
 * [Ant Build System](https://donny-nguyen.github.io/2025/04/26/ant-build-system.html)
 
+### Persistence: JDBC, JPA & Hibernate
+
+* [Hibernate](https://donny-nguyen.github.io/2024/11/30/hibernate.html)
+* [Hibernate over JDBC](https://donny-nguyen.github.io/2024/11/30/hibernate-over-jdbc.html)
+* [HQL and SQL](https://donny-nguyen.github.io/2024/11/30/hql-and-sql.html)
+
 ## Stage 7: Frameworks and Application Development
 
 * [Java EE](https://donny-nguyen.github.io/2024/09/07/java-ee.html)
