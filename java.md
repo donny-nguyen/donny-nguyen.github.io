@@ -68,6 +68,7 @@
 ### Persistence: JDBC, JPA & Hibernate
 
 * [Hibernate Learning Roadmap](https://donny-nguyen.github.io/2026/12/06/hibernate-learning-roadmap.html)
+  * [Basic Annotations: @Entity, @Table, @Id, @Column, and @Transient](https://donny-nguyen.github.io/2026/12/06/hibernate-basic-annotations.html)
 * [Hibernate](https://donny-nguyen.github.io/2024/11/30/hibernate.html)
 * [Hibernate over JDBC](https://donny-nguyen.github.io/2024/11/30/hibernate-over-jdbc.html)
 * [HQL and SQL](https://donny-nguyen.github.io/2024/11/30/hql-and-sql.html)
