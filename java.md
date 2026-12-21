@@ -52,6 +52,7 @@
   * [Terminal Methods](https://donny-nguyen.github.io/2024/09/20/terminal-methods.html)
   * [Default Methods](https://donny-nguyen.github.io/2024/12/19/java8-default-methods.html)
   * [Optional](https://donny-nguyen.github.io/2024/12/19/java8-optional.html)
+* [Best Practices for Working with null](https://donny-nguyen.github.io/2026/12/20/java-null-handling-best-practices.html)
 
 ## Stage 5: Concurrency and Memory Management
 
