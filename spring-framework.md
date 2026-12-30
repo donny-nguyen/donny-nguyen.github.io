@@ -16,6 +16,7 @@
 * [Core Annotations](https://donny-nguyen.github.io/2026/08/15/spring-boot-core-annotations.html)
   * [SpringBootApplication Annotation](https://donny-nguyen.github.io/2024/12/20/springbootapplication-annotation.html)
   * [Profile Annotation](https://donny-nguyen.github.io/2024/12/31/profile-annotation.html)
+  * [ConfigurationPropertiesScan Annotation](https://donny-nguyen.github.io/2026/12/29/configurationpropertiesscan-annotation.html)
   * [Controller and RestController](https://donny-nguyen.github.io/2024/09/24/controller-and-restcontroller.html)
   * [Qualifier](https://donny-nguyen.github.io/2024/09/26/qualifier.html)
 * [Spring Boot Annotations Cheat Sheet](https://donny-nguyen.github.io/2026/04/20/annotations-cheat-sheet.html)
